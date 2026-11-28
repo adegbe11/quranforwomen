@@ -1,5 +1,7 @@
 package com.quranforwomen.app.ui.components
 
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Article
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
@@ -119,6 +121,8 @@ fun symbol(name: String): ImageVector = when (name) {
     "checkmark" -> Icons.Rounded.Check
     "checkmark.circle.fill" -> Icons.Filled.CheckCircle
     "chevron.up.chevron.down" -> Icons.Outlined.UnfoldMore
+    "chevron.left" -> Icons.AutoMirrored.Outlined.KeyboardArrowLeft
+    "chevron.right" -> Icons.AutoMirrored.Outlined.KeyboardArrowRight
     "circle.dotted" -> Icons.Outlined.Circle
     "clock" -> Icons.Outlined.Schedule
     "clock.arrow.circlepath" -> Icons.Outlined.History

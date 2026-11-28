@@ -317,6 +317,15 @@ internal fun QuranVerseActionsSheet(ref: VerseRef, onDismiss: () -> Unit) {
                 )
             }
 
+            if (graph.hifz.isOn || graph.hifz.isLearned(ref)) {
+                val count = graph.hifz.mistakes(ref)
+                TintedButton(
+                    if (count > 0) "Note a mistake ($count so far)" else "Note a mistake",
+                    onClick = { haptics.tick(); graph.hifz.addMistake(ref) },
+                    icon = symbol("pencil"),
+                )
+            }
+
             TintedButton(
                 "Reflect in my journal",
                 onClick = { close { router.push(Route.JournalEditor(JournalStart.Verse(ref))) } },

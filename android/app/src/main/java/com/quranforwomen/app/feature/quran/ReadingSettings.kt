@@ -137,6 +137,10 @@ private fun ReadingSettingsSections(showsLanguageLink: Boolean, modifier: Modifi
             }
         }
 
+        FormSection("Arabic") {
+            SwitchRow("Show Arabic", prefs.showArabic, { prefs.showArabic = it })
+        }
+
         FormSection("Arabic text size") {
             SizeSlider(prefs.arabicSize, ReaderDefaults.arabicRange, "Arabic text size") { prefs.arabicSize = it }
         }

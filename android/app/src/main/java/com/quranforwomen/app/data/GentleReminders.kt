@@ -23,6 +23,9 @@ import java.time.ZonedDateTime
 enum class GentleReminder(val requestCode: Int, val title: String, val body: String, val defaultMinutes: Int) {
     plan(140, "Reading plan", "Today's reading is ready whenever you are.", 7 * 60),
     journal(141, "Journal", "A few minutes to write, whenever you are ready.", 21 * 60),
+    waterMorning(142, "Water", "Time for a glass of water.", 10 * 60),
+    waterAfternoon(143, "Water", "Time for a glass of water.", 14 * 60),
+    waterEvening(144, "Water", "Time for a glass of water.", 18 * 60),
 }
 
 /** Whether each of these reminders is on, and its time, in their own preferences file. */

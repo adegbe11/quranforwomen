@@ -25,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextOverflow
@@ -80,6 +81,22 @@ fun DuasScreen() {
             item(key = "dhikr") {
                 GroupedSection(Modifier.dealIn(0)) {
                     ListRow(title = "Dhikr", icon = symbol("circle.dotted")) { router.push(Route.Dhikr) }
+                }
+            }
+            item(key = "cards") {
+                androidx.compose.foundation.layout.Column(
+                    Modifier.dealIn(1, baseDelay = 60),
+                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Space.s),
+                ) {
+                    androidx.compose.material3.Text("Cards", style = com.quranforwomen.app.ui.theme.TextStyles.title3, color = com.quranforwomen.app.ui.theme.Ink.text)
+                    com.quranforwomen.app.feature.cards.TodaysCardsShelf(
+                        modifier = Modifier.layout { m, c ->
+                            val extra = (Space.page * 2).roundToPx()
+                            val placeable = m.measure(c.copy(minWidth = c.maxWidth + extra, maxWidth = c.maxWidth + extra))
+                            layout(c.maxWidth, placeable.height) { placeable.place(-extra / 2, 0) }
+                        },
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = Space.page),
+                    )
                 }
             }
             val recent = graph.dhikrExtras.recentDuaIDs.mapNotNull { content.dua(it) }

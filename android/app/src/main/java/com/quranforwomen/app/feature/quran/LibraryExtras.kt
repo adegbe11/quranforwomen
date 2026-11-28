@@ -351,7 +351,7 @@ private fun historyTimeText(context: Context, millis: Long): String {
 
 /** The reader's More menu: add the surah to Favourites, or share the whole surah as text. */
 @Composable
-internal fun ReaderMoreMenu(surahID: Int) {
+internal fun ReaderMoreMenu(surahID: Int, onAutoScroll: (() -> Unit)? = null) {
     val graph = LocalGraph.current
     val library = graph.library
     val context = LocalContext.current
@@ -384,6 +384,13 @@ internal fun ReaderMoreMenu(surahID: Int) {
                     library.toggleFavourite(surahID)
                 },
             )
+            onAutoScroll?.let { start ->
+                DropdownMenuItem(
+                    text = { Text("Scroll by itself", style = TextStyles.body, color = Ink.text) },
+                    leadingIcon = { Icon(symbol("arrowtriangle.down.fill"), null, tint = Ink.accent) },
+                    onClick = { open = false; start() },
+                )
+            }
             DropdownMenuItem(
                 text = { Text("Share Surah", style = TextStyles.body, color = Ink.text) },
                 leadingIcon = { Icon(symbol("square.and.arrow.up"), null, tint = Ink.accent) },

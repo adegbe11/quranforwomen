@@ -123,7 +123,7 @@ private fun AppRoot(coldStart: Boolean) {
                 Lifecycle.Event.ON_STOP -> if (graph.journal.lockEnabled) {
                     graph.journal.relock()
                     // Close every private page, wherever it was opened from.
-                    graph.router.closePrivatePages()
+                    graph.router.closePrivatePages(cycleLocked = graph.cycle.locked)
                 }
                 else -> Unit
             }

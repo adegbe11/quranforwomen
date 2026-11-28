@@ -198,6 +198,8 @@ class ReminderReceiver : BroadcastReceiver() {
             ACTION_PRAYER -> {
                 val prayer = Prayer.entries.firstOrNull { it.name == intent.getStringExtra(EXTRA_PRAYER) }
                 val time = intent.getLongExtra(EXTRA_TIME, System.currentTimeMillis())
+                // Her cycle may have moved on (a period ended, or became istihada) while the app was closed.
+                graph.cycle.syncRest(graph.library)
                 // A late delivery (phone off, deep sleep) more than half an hour after the time is dropped.
                 if (prayer != null && !graph.library.isResting && System.currentTimeMillis() - time < 30 * 60_000) {
                     PrayerAlarms.show(context, prayer, time)

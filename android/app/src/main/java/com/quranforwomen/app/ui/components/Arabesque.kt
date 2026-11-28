@@ -98,10 +98,20 @@ object Arabesque {
 /** The star lattice drawn faintly over a surface. */
 fun Modifier.arabesque(color: Color, alpha: Float = 0.16f, cell: Dp = 44.dp, stroke: Dp = 0.8.dp): Modifier = drawWithCache {
     val segs = Arabesque.lattice(size.width, size.height, cell.toPx(), cell.toPx() / 2, cell.toPx() / 2)
-    val w = stroke.toPx()
-    onDrawBehind {
-        for (s in segs) drawLine(color, Offset(s[0], s[1]), Offset(s[2], s[3]), w, StrokeCap.Round, alpha = alpha)
-    }
+    // Drawn once into a picture, so scrolling past the pattern costs one image instead of hundreds of lines.
+    val bw = size.width.toInt()
+    val bh = size.height.toInt()
+    val image = if (bw > 0 && bh > 0) androidx.compose.ui.graphics.ImageBitmap(bw, bh).also { bmp ->
+        val canvas = androidx.compose.ui.graphics.Canvas(bmp)
+        val paint = androidx.compose.ui.graphics.Paint().apply {
+            this.color = color.copy(alpha = color.alpha * alpha)
+            strokeWidth = stroke.toPx()
+            strokeCap = StrokeCap.Round
+            isAntiAlias = true
+        }
+        for (s in segs) canvas.drawLine(Offset(s[0], s[1]), Offset(s[2], s[3]), paint)
+    } else null
+    onDrawBehind { image?.let { drawImage(it) } }
 }
 
 /** A double gold rule with a small star at each corner, like the border of a fine Mushaf. */

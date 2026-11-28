@@ -104,9 +104,26 @@ fun YouScreen() {
                 YouLinkRow("Your Own Words", symbol("pencil"), 3, count = library.personalDuas.size) { router.push(Route.PersonalDuas) }
             }
         }
+        item(key = "forYou") {
+            GroupedSection(Modifier.focusIn(300), title = "For you") {
+                val cycle = graph.cycle
+                YouLinkRow("My cycle", symbol("drop"), 0, value = if (cycle.isSetUp && !cycle.locked) cycle.status().title else null) { router.push(Route.Cycle) }
+                RowDivider()
+                val p = graph.pregnancy
+                YouLinkRow(
+                    if (p.hasBaby) "My baby" else "Pregnancy", symbol("figure.and.child.holdinghands"), 1,
+                    value = p.born?.let { com.quranforwomen.app.data.Pregnancy.age(it, java.time.LocalDate.now()) }
+                        ?: p.dueDate?.let { "Week ${com.quranforwomen.app.data.Pregnancy.weekAndDay(it, java.time.LocalDate.now()).first}" },
+                ) { router.push(Route.Pregnancy) }
+                RowDivider()
+                YouLinkRow("Wellbeing", symbol("leaf"), 2) { router.push(Route.Wellbeing) }
+            }
+        }
         item(key = "reading") {
             GroupedSection(Modifier.focusIn(400), title = "Reading") {
                 YouLinkRow("Reading Progress", symbol("book"), 4) { router.push(Route.ReadingProgress) }
+                RowDivider()
+                YouLinkRow("Verses to review", symbol("repeat"), 4) { router.push(Route.MemoriseReview) }
                 RowDivider()
                 YouLinkRow(
                     "Reading Plan", symbol("calendar"), 5,
@@ -171,6 +188,7 @@ fun SettingsScreen() {
                 SettingRow("Prayer Times", symbol("clock"), 4, nextPrayer) { router.push(Route.PrayerTimes) }
                 RowDivider()
                 SettingRow("Qibla", symbol("location.north.line"), 5) { router.push(Route.Qibla) }
+
             }
         }
         item(key = "app") {

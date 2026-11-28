@@ -31,6 +31,26 @@ sealed interface Route {
     data class DuaCategory(val id: String) : Route
     data class DuaDetail(val id: String) : Route
     data object Dhikr : Route { override val hidesTabBar get() = true }
+    data object Cycle : Route
+    data object CycleSettings : Route
+    data object GhuslGuide : Route
+    data object PeriodWorship : Route
+    data object Fidyah : Route
+    data object Pregnancy : Route
+    data object KickCounter : Route
+    data object Contractions : Route
+    data object NewbornSunnah : Route
+    data object HowToPray : Route
+    data object MemoriseReview : Route
+    data object UmrahGuide : Route
+    data object Wellbeing : Route
+    data object Breathe : Route
+    data object Sadaqah : Route
+    data object AfterPrayer : Route
+    data object ExtraPrayers : Route
+    data class Cards(val startId: String? = null) : Route { override val hidesTabBar get() = true }
+    data class Affirmations(val day: Int? = null) : Route { override val hidesTabBar get() = true }
+    data class Names(val start: Int? = null) : Route { override val hidesTabBar get() = true }
     data object DhikrHistory : Route
     data object CustomDhikr : Route
     data object PersonalDuas : Route
@@ -126,11 +146,12 @@ class AppRouter {
     }
 
     /** Removes private journal pages from every stack, when the journal locks. */
-    fun closePrivatePages() {
+    fun closePrivatePages(cycleLocked: Boolean = false) {
         stacks.values.forEach { s ->
             s.removeAll {
                 it.route is Route.JournalEntry || it.route is Route.LessonNote ||
-                    it.route is Route.JournalEditor || it.route is Route.LessonEdit
+                    it.route is Route.JournalEditor || it.route is Route.LessonEdit ||
+                    (cycleLocked && (it.route is Route.Cycle || it.route is Route.CycleSettings))
             }
         }
         // A recording in progress stays open: losing a khutbah to a dimmed screen would be worse.

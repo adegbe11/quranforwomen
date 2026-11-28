@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -206,6 +207,31 @@ internal fun SurahReaderContent(surahArg: Int, startVerse: Int?) {
     val translationSize = prefs.translationSize
     val showTranslation = prefs.showTranslation
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    // Hands free reading: the page moves up slowly until she stops it or touches it.
+    var autoScroll by rememberSaveable { mutableStateOf(false) }
+    var scrollSpeed by rememberSaveable { mutableIntStateOf(3) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    LaunchedEffect(autoScroll, scrollSpeed) {
+        if (!autoScroll) return@LaunchedEffect
+        var last = 0L
+        while (autoScroll) {
+            androidx.compose.runtime.withFrameNanos { now ->
+                // Her finger wins: while she drags or flings, the page is hers.
+                if (listState.isScrollInProgress) last = 0L
+                else {
+                    if (last != 0L) listState.dispatchRawDelta(with(density) { (scrollSpeed * 6).dp.toPx() } * ((now - last) / 1_000_000_000f))
+                    last = now
+                }
+            }
+            if (!listState.canScrollForward) autoScroll = false
+        }
+    }
+    // Hands free reading keeps the screen awake.
+    val view = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.DisposableEffect(autoScroll) {
+        view.keepScreenOn = autoScroll
+        onDispose { view.keepScreenOn = false }
+    }
 
     Box(Modifier.fillMaxSize()) {
         AppScreen(
@@ -229,7 +255,7 @@ internal fun SurahReaderContent(surahArg: Int, startVerse: Int?) {
                     }
                 }
                 BarIcon(symbol("textformat.size"), "Reading settings") { showSettings = true }
-                ReaderMoreMenu(surahID)
+                ReaderMoreMenu(surahID, onAutoScroll = { autoScroll = true })
             },
         ) {
             item(key = "header") {
@@ -282,6 +308,30 @@ internal fun SurahReaderContent(surahArg: Int, startVerse: Int?) {
             }
         }
         ReadingLine(position, Modifier.align(Alignment.TopStart).padding(top = top + TopBarHeight))
+        if (autoScroll) {
+            Row(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + Space.l)
+                    .clip(RoundedCornerShape(50))
+                    .background(BookInk.ink.copy(alpha = 0.88f))
+                    .padding(horizontal = Space.s, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Space.xs),
+            ) {
+                @Composable
+                fun PillButton(label: String, bold: Boolean = false, onClick: () -> Unit) = Text(
+                    label,
+                    style = TextStyles.subheadline.copy(fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal),
+                    color = BookInk.pageLit,
+                    modifier = Modifier.clip(RoundedCornerShape(50)).pressable(onClick = onClick).padding(horizontal = Space.s, vertical = 10.dp),
+                )
+                PillButton("Slower") { scrollSpeed = (scrollSpeed - 1).coerceAtLeast(1) }
+                Text("Speed $scrollSpeed", style = TextStyles.footnote, color = BookInk.pageLit.copy(alpha = 0.7f))
+                PillButton("Faster") { scrollSpeed = (scrollSpeed + 1).coerceAtMost(10) }
+                PillButton("Stop", bold = true) { autoScroll = false }
+            }
+        }
     }
 
     selected?.let { ref -> QuranVerseActionsSheet(ref, onDismiss = { selected = null }) }
@@ -549,7 +599,7 @@ private fun ReaderVerseRow(
         if (graph.words.show || graph.hifz.isOn) {
             VerseWords(ref, text, arabicSize, translationSize)
         } else {
-            ArabicText("$text ﴿${ref.ayah.arabicIndic}﴾", size = arabicSize, color = BookInk.ink)
+            if (graph.prefs.showArabic || !showTranslation) ArabicText("$text ﴿${ref.ayah.arabicIndic}﴾", size = arabicSize, color = BookInk.ink)
         }
 
         if (showTransliteration) QuranTransliterationLine(ref, translationSize)

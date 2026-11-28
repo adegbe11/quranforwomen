@@ -285,7 +285,10 @@ class PrayerStore(private val context: Context, private val scope: CoroutineScop
         val providers = buildList {
             add(LocationManager.NETWORK_PROVIDER)
             if (Build.VERSION.SDK_INT >= 31) add(LocationManager.FUSED_PROVIDER)
-            add(LocationManager.GPS_PROVIDER)
+            // GPS needs precise location, which this app never asks for. Approximate is plenty for prayer times.
+            if (ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) ==
+                android.content.pm.PackageManager.PERMISSION_GRANTED
+            ) add(LocationManager.GPS_PROVIDER)
         }.filter { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) }
 
         fun lastKnown(): Location? =
@@ -302,7 +305,12 @@ class PrayerStore(private val context: Context, private val scope: CoroutineScop
         val signals = providers.map { CancellationSignal() }
         var answered = false
         var pending = providers.size
+        fun failed() {
+            pending--
+            if (!answered && pending == 0) lastKnown()?.let(::save) ?: run { isLocating = false }
+        }
         providers.forEachIndexed { index, provider ->
+            val started = runCatching {
             LocationManagerCompat.getCurrentLocation(lm, provider, signals[index], ContextCompat.getMainExecutor(context)) { location ->
                 pending--
                 if (answered) return@getCurrentLocation
@@ -314,6 +322,9 @@ class PrayerStore(private val context: Context, private val scope: CoroutineScop
                     lastKnown()?.let(::save) ?: run { isLocating = false }
                 }
             }
+            }.isSuccess
+            // A provider that refuses (a permission or a phone quirk) must never crash the app.
+            if (!started) failed()
         }
     }
 

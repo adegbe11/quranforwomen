@@ -13,6 +13,7 @@ object PrefKey {
     const val arabicSize = "reader.arabicSize"
     const val translationSize = "reader.translationSize"
     const val showTranslation = "reader.showTranslation"
+    const val showArabic = "reader.showArabic"
     const val showTransliteration = "duas.showTransliteration"
     const val appearance = "appearance"
     const val haptics = "haptics"
@@ -49,6 +50,7 @@ class Prefs(context: Context) {
     var arabicSize by float(PrefKey.arabicSize, ReaderDefaults.arabicSize)
     var translationSize by float(PrefKey.translationSize, ReaderDefaults.translationSize)
     var showTranslation by bool(PrefKey.showTranslation, true)
+    var showArabic by bool(PrefKey.showArabic, true)
     var showTransliteration by bool(PrefKey.showTransliteration, true)
     var appearanceRaw by string(PrefKey.appearance, Appearance.system.name)
     var hapticsOn by bool(PrefKey.haptics, true)

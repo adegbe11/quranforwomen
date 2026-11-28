@@ -32,6 +32,9 @@ class AppGraph(context: Context) {
     val words = com.quranforwomen.app.data.WordStore(context, prefs, scope)
     val tafsir = com.quranforwomen.app.data.TafsirStore(context, prefs, scope)
     val hifz = com.quranforwomen.app.data.HifzStore(prefs)
+    val cycle = com.quranforwomen.app.data.CycleStore(context)
+    val pregnancy = com.quranforwomen.app.data.PregnancyStore(context)
+    val sadaqah = com.quranforwomen.app.data.SadaqahStore(context)
     val recitations by lazy { com.quranforwomen.app.data.RecitationDownloads(context, quran, scope) }
     val prayer = PrayerStore(context, scope)
     val fasting = com.quranforwomen.app.data.FastingStore(context, prayer)
@@ -49,6 +52,7 @@ class AppGraph(context: Context) {
     init {
         prayer.isResting = library.isResting
         library.onRestChanged = { resting -> prayer.isResting = resting }
+        cycle.syncRest(library)
     }
 
     companion object {

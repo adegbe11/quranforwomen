@@ -25,13 +25,33 @@ data class Reciter(
     /** Edition identifier on the Islamic Network audio CDN. */
     val id: String,
     val name: String,
+    /** The bitrate folder the CDN serves this reciter from. */
+    val bitrate: Int = 128,
 ) {
     companion object {
         val all = listOf(
             Reciter("ar.alafasy", "Mishary Rashid Alafasy"),
             Reciter("ar.husary", "Mahmoud Khalil Al-Husary"),
             Reciter("ar.minshawi", "Mohamed Siddiq Al-Minshawi"),
+            Reciter("ar.abdurrahmaansudais", "Abdur-Rahman As-Sudais", 64),
+            Reciter("ar.saoodshuraym", "Saud Ash-Shuraym", 64),
+            Reciter("ar.mahermuaiqly", "Maher Al-Muaiqly"),
+            Reciter("ar.abdulbasitmurattal", "Abdul Basit Abdus-Samad", 64),
+            Reciter("ar.husarymujawwad", "Al-Husary (Mujawwad)"),
+            Reciter("ar.minshawimujawwad", "Al-Minshawi (Mujawwad)", 64),
+            Reciter("ar.hudhaify", "Ali Al-Hudhaify"),
+            Reciter("ar.muhammadayyoub", "Muhammad Ayyub"),
+            Reciter("ar.muhammadjibreel", "Muhammad Jibreel"),
+            Reciter("ar.shaatree", "Abu Bakr Ash-Shatri"),
+            Reciter("ar.ahmedajamy", "Ahmed Al-Ajamy"),
+            Reciter("ar.hanirifai", "Hani Ar-Rifai", 64),
+            Reciter("ar.abdullahbasfar", "Abdullah Basfar", 64),
+            Reciter("ar.aymanswoaid", "Ayman Suwayd", 64),
         )
+
+        /** Where one verse's recitation lives on the CDN. */
+        fun url(reciterID: String, globalVerse: Int): String =
+            named(reciterID).let { r -> "https://cdn.islamic.network/quran/audio/${r.bitrate}/${r.id}/$globalVerse.mp3" }
 
         fun named(id: String): Reciter = all.firstOrNull { it.id == id } ?: all[0]
     }
@@ -259,7 +279,7 @@ class AudioPlayer(
         // A downloaded surah plays from the phone.
         val local = RecitationDownloads.localFile(context, reciterID, ref.surah, ref.ayah)
         val uri = if (local.exists() && local.length() > 0) android.net.Uri.fromFile(local).toString()
-        else "https://cdn.islamic.network/quran/audio/128/$reciterID/${quran.globalNumber(ref)}.mp3"
+        else Reciter.url(reciterID, quran.globalNumber(ref))
         player.setPlaybackSpeed(speed)
         val item = MediaItem.Builder()
             .setUri(uri)

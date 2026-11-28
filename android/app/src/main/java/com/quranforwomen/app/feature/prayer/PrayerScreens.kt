@@ -185,6 +185,17 @@ fun PrayerTimesScreen() {
                 )
             }
         }
+        item(key = "guides") {
+            GroupedSection(Modifier.scrollSettle(), title = "Learn and grow") {
+                ListRow(title = "How to pray", icon = symbol("book.pages"), onClick = { router.push(Route.HowToPray) })
+                RowDivider()
+                ListRow(title = "After prayer", icon = symbol("circle.dotted"), onClick = { router.push(Route.AfterPrayer) })
+                RowDivider()
+                ListRow(title = "Night, Duha and Sunnah fasts", icon = symbol("moon.stars"), onClick = { router.push(Route.ExtraPrayers) })
+                RowDivider()
+                ListRow(title = "Umrah and Hajj", icon = symbol("building.columns"), onClick = { router.push(Route.UmrahGuide) })
+            }
+        }
         item(key = "rest") {
             PrayerRestDays(Modifier.dealIn(2, baseDelay = 450).scrollSettle())
         }
@@ -506,6 +517,37 @@ private fun PrayerDaySection(day: LocalDate, forward: Boolean, onShift: (Int) ->
                     RollingNumber(prayedCount, TextStyles.footnote.prayerDigits(), Palette.textSecondary)
                     Text(" of 5 prayed", style = TextStyles.footnote, color = Palette.textSecondary)
                 }
+            }
+        }
+
+        // A gentle streak: days with all five prayers. Her period pauses it and never breaks it.
+        val cycle = graph.cycle
+        val streak = remember(library.prayerLog, cycle.bleeds) {
+            com.quranforwomen.app.data.PrayerStreak.days(library, excused = { d -> cycle.isSetUp && cycle.status(d).excused })
+        }
+        if (streak > 0) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = Space.m).semantics(mergeDescendants = true) {},
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                androidx.compose.foundation.Canvas(Modifier.size(12.dp)) {
+                    drawPath(
+                        com.quranforwomen.app.ui.components.Arabesque.starPath(center, size.minDimension / 2),
+                        com.quranforwomen.app.ui.components.Arabesque.goldBrush(size.width),
+                    )
+                }
+                Text(
+                    if (streak == 1) "1 day with all five prayers" else "$streak days in a row with all five prayers",
+                    style = TextStyles.footnote.copy(fontWeight = FontWeight.Medium), color = Palette.textPrimary,
+                )
+            }
+            if (cycle.isSetUp) {
+                Text(
+                    "Days of your period pause your streak. They never break it.",
+                    style = TextStyles.caption, color = Palette.textSecondary,
+                    modifier = Modifier.padding(horizontal = Space.m),
+                )
             }
         }
     }

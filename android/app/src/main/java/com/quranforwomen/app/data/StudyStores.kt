@@ -350,9 +350,33 @@ class HifzStore(private val prefs: Prefs) {
         prefs.sp.edit().putStringSet(KEY_LEARNED, next).apply()
     }
 
+    /** Mistakes she noted while reciting from memory, as "surah:ayah=count". */
+    private var mistakeState by mutableStateOf(
+        prefs.sp.getStringSet(KEY_MISTAKES, emptySet())!!.mapNotNull { e ->
+            e.split('=').takeIf { it.size == 2 }?.let { (k, v) -> v.toIntOrNull()?.let { k to it } }
+        }.toMap()
+    )
+
+    fun mistakes(ref: VerseRef): Int = mistakeState[ref.id] ?: 0
+
+    fun addMistake(ref: VerseRef) = saveMistakes(mistakeState + (ref.id to mistakes(ref) + 1))
+
+    fun clearMistakes(ref: VerseRef) = saveMistakes(mistakeState - ref.id)
+
+    /** The verses to go over again, most mistakes first. */
+    fun toReview(): List<Pair<VerseRef, Int>> = mistakeState.entries
+        .mapNotNull { (k, v) -> k.split(':').takeIf { it.size == 2 }?.let { (s, a) -> VerseRef(s.toInt(), a.toInt()) to v } }
+        .sortedWith(compareByDescending<Pair<VerseRef, Int>> { it.second }.thenBy { it.first.surah }.thenBy { it.first.ayah })
+
+    private fun saveMistakes(next: Map<String, Int>) {
+        mistakeState = next
+        prefs.sp.edit().putStringSet(KEY_MISTAKES, next.map { "${it.key}=${it.value}" }.toSet()).apply()
+    }
+
     companion object {
         private const val KEY_LEVEL = "hifz.level"
         private const val KEY_LEARNED = "hifz.learned"
+        private const val KEY_MISTAKES = "hifz.mistakes"
 
         private fun isMarkOnly(token: String) = token.isNotEmpty() && token.all { it.code in 0x06D6..0x06ED || it.code == 0x06DE || it.code == 0x06E9 }
 

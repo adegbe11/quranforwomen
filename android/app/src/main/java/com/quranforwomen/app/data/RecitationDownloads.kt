@@ -84,7 +84,7 @@ class RecitationDownloads(
                                     val target = File(dir, "$ayah.mp3")
                                     if (!target.exists() || target.length() == 0L) {
                                         fetch(
-                                            "https://cdn.islamic.network/quran/audio/128/$reciterID/${first + ayah - 1}.mp3",
+                                            Reciter.url(reciterID, first + ayah - 1),
                                             target,
                                         )
                                     }

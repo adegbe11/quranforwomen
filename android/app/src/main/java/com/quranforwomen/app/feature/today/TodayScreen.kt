@@ -17,6 +17,11 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -189,6 +194,7 @@ fun TodayScreen() {
                     modifier = Modifier.dealIn(0, baseDelay = 350, step = 80).scrollSettle(),
                     label = "dailyVerse",
                 ) { day -> DailyVerseCard(graph.content.verseOfTheDay(day)) }
+                TodaysCards(Modifier.dealIn(1, baseDelay = 350, step = 80).scrollSettle())
                 ContinueReadingSection(Modifier.dealIn(1, baseDelay = 350, step = 80).scrollSettle())
                 MoreForToday(today, Modifier.dealIn(2, baseDelay = 350, step = 80).scrollSettle())
             }
@@ -204,6 +210,22 @@ fun TodayScreen() {
                 .height(statusInset)
                 .graphicsLayer { alpha = ((scroll.value - skyPx) / (60f * density.density)).coerceIn(0f, 1f) }
                 .background(Palette.background.copy(alpha = 0.96f))
+        )
+    }
+}
+
+/** Today's cards: the affirmation, the Name of Allah and the surah or dua card, as small real cards. */
+@Composable
+private fun TodaysCards(modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.s)) {
+        Text("Today's cards", style = TextStyles.title3, color = Palette.textPrimary, modifier = Modifier.semantics { heading() })
+        com.quranforwomen.app.feature.cards.TodaysCardsShelf(
+            modifier = Modifier.layout { m, c ->
+                val extra = (Space.page * 2).roundToPx()
+                val placeable = m.measure(c.copy(minWidth = c.maxWidth + extra, maxWidth = c.maxWidth + extra))
+                layout(c.maxWidth, placeable.height) { placeable.place(-extra / 2, 0) }
+            },
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = Space.page),
         )
     }
 }
@@ -227,6 +249,24 @@ private fun MoreForToday(today: LocalDate, modifier: Modifier = Modifier) {
             router.push(Route.Feelings)
         }
         RowDivider()
+        val cycle = LocalGraph.current.cycle
+        ListRow(
+            "My cycle", icon = symbol("drop"),
+            subtitle = if (cycle.isSetUp && !cycle.locked) cycle.status().title else null,
+            landDelayMillis = 925,
+        ) {
+            router.push(Route.Cycle)
+        }
+        val pregnancy = LocalGraph.current.pregnancy
+        if (pregnancy.isPregnant || pregnancy.hasBaby) {
+            RowDivider()
+            ListRow(
+                if (pregnancy.hasBaby) pregnancy.babyName.ifBlank { "My baby" } else "Pregnancy", icon = symbol("figure.and.child.holdinghands"),
+                subtitle = pregnancy.born?.let { com.quranforwomen.app.data.Pregnancy.age(it, today) }
+                    ?: pregnancy.dueDate?.let { "Week ${com.quranforwomen.app.data.Pregnancy.weekAndDay(it, today).first}" },
+            ) { router.push(Route.Pregnancy) }
+        }
+        RowDivider()
         // Opens over Today, as the iPhone's full screen cover does.
         ListRow("Today's question", icon = symbol("square.and.pencil"), subtitle = question, landDelayMillis = 960) {
             router.push(Route.JournalEditor(JournalStart.Prompt(question, isDua = false)))
@@ -236,57 +276,125 @@ private fun MoreForToday(today: LocalDate, modifier: Modifier = Modifier) {
 
 // Verse of the day
 
-/** The verse of the day. While it is recited, a soft emerald light breathes around the card. */
+/**
+ * The verse of the day on a green tile card with a rose and gold border.
+ * The picture she shares is the same drawing. While it is recited, a soft light breathes around it.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun DailyVerseCard(ref: VerseRef) {
     val graph = LocalGraph.current
     val router = LocalRouter.current
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = rememberCoroutineScope()
     val quran = graph.quran
     val library = graph.library
     val player = graph.player
+    val translations = graph.translations
     val reduce = LocalReduceMotion.current
     val reciting = player.isCurrent(ref) && player.isPlaying
     val surah = quran.surah(ref.surah)
+    val arabic = "${quran.text(ref)} ﴿${ref.ayah.arabicIndic}﴾"
+    val translation = translations.text(ref)
+    val reference = "${surah.name} · ${ref.surah}:${ref.ayah}"
+    val cream = Color(com.quranforwomen.app.ui.components.CardArt.CREAM)
+    val gold = Color(com.quranforwomen.app.ui.components.CardArt.GOLD_TEXT)
+
+    fun picture(save: Boolean) {
+        scope.launch {
+            val bmp = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                com.quranforwomen.app.ui.components.CardArt.renderTileCard(context, "Verse of the day", arabic, translation, reference)
+            }
+            com.quranforwomen.app.feature.cards.shareOrSave(context, bmp, "verse-${ref.surah}-${ref.ayah}", save)
+        }
+    }
 
     Box {
-        CardSurface(padding = Space.xl) {
-            Column(verticalArrangement = Arrangement.spacedBy(Space.l)) {
-                GoldHeading("Verse of the day")
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val w = maxWidth
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = w * 1.3f)
+                    .clip(RoundedCornerShape(4.dp))
+                    .drawWithCache {
+                        val bw = size.width.toInt().coerceAtLeast(1)
+                        val bh = size.height.toInt().coerceAtLeast(1)
+                        val frame = androidx.compose.ui.graphics.ImageBitmap(bw, bh).also {
+                            com.quranforwomen.app.ui.components.CardArt.drawTileFrame(
+                                androidx.compose.ui.graphics.Canvas(it).nativeCanvas, size.width, size.height,
+                            )
+                        }
+                        onDrawBehind { drawImage(frame) }
+                    }
+                    .padding(horizontal = w * 0.135f, vertical = w * 0.17f),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(Space.l, Alignment.CenterVertically),
+            ) {
+                Text(
+                    "VERSE OF THE DAY",
+                    style = TextStyles.caption.copy(fontFamily = AppFont.serif, fontWeight = FontWeight.Bold, letterSpacing = 2.4.sp),
+                    color = gold,
+                    modifier = Modifier.semantics { heading() },
+                )
                 Column(
                     Modifier.pressable(onClickLabel = "Open this verse in the reader") {
                         router.push(Route.Reader(ref.surah, ref.ayah))
                     },
                     verticalArrangement = Arrangement.spacedBy(Space.l),
                 ) {
-                    ArabicText(
-                        "${quran.text(ref)} ﴿${ref.ayah.arabicIndic}﴾",
-                        size = 27f,
-                        modifier = Modifier.inkReveal(delayMillis = 500),
-                    )
-                    TodayTranslationBody(ref, Modifier.focusIn(1300))
+                    ArabicText(arabic, size = 25f, center = true, color = cream, modifier = Modifier.inkReveal(delayMillis = 500))
+                    if (translation != null) {
+                        Text(
+                            translation,
+                            style = TextStyle(fontFamily = AppFont.serif, fontSize = 16.sp, lineHeight = 23.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+                            color = cream,
+                            modifier = Modifier.fillMaxWidth().focusIn(1300),
+                        )
+                    } else {
+                        val downloading = translations.selectedState == TranslationStore.State.Downloading
+                        Text(
+                            if (downloading) "Preparing the translation" else "Download translation",
+                            style = TextStyles.footnote.copy(fontWeight = FontWeight.SemiBold),
+                            color = gold,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().pressable { if (!downloading) scope.launch { translations.prepareSelected() } },
+                        )
+                    }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "${surah.name} · ${ref.surah}:${ref.ayah}",
-                        style = TextStyles.footnote,
-                        color = Palette.textSecondary,
-                        modifier = Modifier.weight(1f),
-                    )
-                    CircleIconButton(
-                        icon = symbol(if (reciting) "pause.fill" else "play.fill"),
-                        label = if (reciting) "Pause" else "Listen",
-                        isActive = reciting,
-                    ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.s)) {
+                    Canvas(Modifier.width(44.dp).height(8.dp)) {
+                        drawLine(Arabesque.goldBrush(size.width), Offset(0f, size.height / 2), Offset(size.width, size.height / 2), 0.9.dp.toPx())
+                    }
+                    Canvas(Modifier.size(9.dp)) { drawPath(Arabesque.starPath(center, size.minDimension / 2), Arabesque.goldBrush(size.width)) }
+                    Canvas(Modifier.width(44.dp).height(8.dp)) {
+                        drawLine(Arabesque.goldBrush(size.width), Offset(0f, size.height / 2), Offset(size.width, size.height / 2), 0.9.dp.toPx())
+                    }
+                }
+                Text(
+                    reference,
+                    style = TextStyles.footnote.copy(fontFamily = AppFont.serif, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp),
+                    color = gold,
+                )
+                // The buttons may reach a little into the card's inner margin, so they sit on one line.
+                androidx.compose.foundation.layout.FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                    verticalArrangement = Arrangement.spacedBy(Space.s),
+                    modifier = Modifier.layout { m, c ->
+                        val extra = (w * 0.09f).roundToPx()
+                        val p = m.measure(c.copy(minWidth = 0, maxWidth = c.maxWidth + extra))
+                        layout(c.maxWidth, p.height) { p.place((c.maxWidth - p.width) / 2, 0) }
+                    },
+                ) {
+                    CardPill(symbol(if (reciting) "pause.fill" else "play.fill"), null, if (reciting) "Pause" else "Listen") {
                         if (player.isCurrent(ref)) player.togglePlayPause() else player.play(ref, through = ref.ayah)
                     }
-                    Spacer(Modifier.width(Space.s))
-                    SaveButton(isSaved = library.isBookmarked(ref)) { library.toggleBookmark(ref) }
+                    val saved = library.isBookmarked(ref)
+                    CardPill(symbol(if (saved) "bookmark.fill" else "bookmark"), null, if (saved) "Saved" else "Save verse") { library.toggleBookmark(ref) }
+                    CardPill(symbol("square.and.arrow.up"), "Share", "Share as image") { picture(save = false) }
+                    CardPill(symbol("arrow.down.to.line"), "Save", "Save image to Photos") { picture(save = true) }
                 }
             }
-        }
-        // A fine double gold rule with star corners, like the border of a Mushaf page.
-        Canvas(Modifier.matchParentSize()) {
-            ornateFrame(inset = 12.dp.toPx(), gap = 4.dp.toPx(), outer = 1.2.dp.toPx(), inner = 0.6.dp.toPx(), alpha = 0.8f)
         }
         AnimatedVisibility(
             visible = reciting && !reduce,
@@ -294,6 +402,27 @@ private fun DailyVerseCard(ref: VerseRef) {
             exit = fadeOut(tween(400)),
             modifier = Modifier.matchParentSize(),
         ) { RecitingRing() }
+    }
+}
+
+/** A small cream pill on the green card. */
+@Composable
+private fun CardPill(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String?, description: String, onClick: () -> Unit) {
+    val cream = Color(com.quranforwomen.app.ui.components.CardArt.CREAM)
+    Row(
+        Modifier
+            .heightIn(min = 40.dp)
+            .clip(RoundedCornerShape(50))
+            .background(cream.copy(alpha = 0.12f))
+            .border(0.8.dp, Arabesque.goldBrush(200f), RoundedCornerShape(50))
+            .pressable(onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = description }
+            .padding(horizontal = if (label == null) 11.dp else 12.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Icon(icon, null, tint = cream, modifier = Modifier.size(17.dp))
+        if (label != null) Text(label, style = TextStyles.footnote.copy(fontWeight = FontWeight.SemiBold), color = cream)
     }
 }
 
