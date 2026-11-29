@@ -172,7 +172,8 @@ actual object RamadanAlarms {
     actual fun scheduleNext(context: PlatformContext, store: FastingStore) {
         center.removePendingNotificationRequestsWithIdentifiers((0 until MAX).map { "ramadan-$it" })
         val format = DateTimeFormatter.ofPattern(if (is24HourClock(context)) "HH:mm" else "h:mm a")
-        val prayer = AppGraph.get(context).prayer
+        // Never AppGraph.get here: this runs while the graph is being built (FastingStore init).
+        val prayer = store.prayer
         var after = ZonedDateTime.now()
         for (i in 0 until MAX) {
             val (moment, time) = store.nextReminder(after) ?: break

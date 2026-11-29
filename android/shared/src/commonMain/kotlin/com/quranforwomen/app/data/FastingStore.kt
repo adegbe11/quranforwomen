@@ -30,7 +30,10 @@ enum class RamadanMoment(val title: String) {
  * Her fasts, the number of fasts she has to make up, and the suhoor and iftar reminders.
  * Kept only on this phone. Days she did not fast are simply left blank.
  */
-class FastingStore(private val context: PlatformContext, private val prayer: PrayerStore) {
+// `prayer` is public so the iPhone Ramadan reminders read Fajr from here: calling
+// AppGraph.get() while the graph is still being built started a second graph, which
+// built a FastingStore, which scheduled reminders... until the stack ran out (iOS 2026-11-29).
+class FastingStore(private val context: PlatformContext, val prayer: PrayerStore) {
     private val sp = context.prefsFile("fasting")
 
     /** "yyyy-MM-dd" to the kind of fast marked that day. */
