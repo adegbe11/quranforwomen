@@ -1,0 +1,300 @@
+    export TEMP_FILES_DIR\=/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build
+    export TEMP_FILE_DIR\=/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build
+    export TEMP_ROOT\=/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex
+    export TEMP_SANDBOX_DIR\=/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/TemporaryTaskSandboxes
+    export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks\ /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks
+    export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib
+    export TOOLCHAINS\=com.apple.dt.toolchain.XcodeDefault
+    export TOOLCHAIN_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain
+    export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
+    export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
+    export UID\=501
+    export UNINSTALLED_PRODUCTS_DIR\=/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/UninstalledProducts
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH\=QuranForWomen.app
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_NO\=QuranForWomen.app/Resources
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_YES\=QuranForWomen.app
+    export UNSTRIPPED_PRODUCT\=NO
+    export USER\=runner
+    export USER_APPS_DIR\=/Users/runner/Applications
+    export USER_LIBRARY_DIR\=/Users/runner/Library
+    export USE_DYNAMIC_NO_PIC\=YES
+    export USE_HEADERMAP\=YES
+    export USE_HEADER_SYMLINKS\=NO
+    export VALIDATE_DEVELOPMENT_ASSET_PATHS\=YES_ERROR
+    export VALIDATE_PRODUCT\=NO
+    export VALID_ARCHS\=arm64\ arm64e\ x86_64
+    export VERBOSE_PBXCP\=NO
+    export VERSIONPLIST_PATH\=QuranForWomen.app/version.plist
+    export VERSION_INFO_BUILDER\=runner
+    export VERSION_INFO_FILE\=QuranForWomen_vers.c
+    export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:QuranForWomen\ \ PROJECT:QuranForWomen-1\"
+    export WORKSPACE_DIR\=/Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen.xcodeproj
+    export WRAPPER_EXTENSION\=app
+    export WRAPPER_NAME\=QuranForWomen.app
+    export WRAPPER_SUFFIX\=.app
+    export WRAP_ASSET_PACKS_IN_SEPARATE_DIRECTORIES\=NO
+    export XCODE_APP_SUPPORT_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Library/Xcode
+    export XCODE_PRODUCT_BUILD_VERSION\=16F6
+    export XCODE_VERSION_ACTUAL\=1640
+    export XCODE_VERSION_MAJOR\=1600
+    export XCODE_VERSION_MINOR\=1640
+    export XPCSERVICES_FOLDER_PATH\=QuranForWomen.app/XPCServices
+    export YACC\=yacc
+    export _DISCOVER_COMMAND_LINE_LINKER_INPUTS\=YES
+    export _DISCOVER_COMMAND_LINE_LINKER_INPUTS_INCLUDE_WL\=YES
+    export _WRAPPER_CONTENTS_DIR_SHALLOW_BUNDLE_NO\=/Contents
+    export _WRAPPER_PARENT_PATH_SHALLOW_BUNDLE_NO\=/..
+    export _WRAPPER_RESOURCES_DIR_SHALLOW_BUNDLE_NO\=/Resources
+    export __DIAGNOSE_DEPRECATED_ARCHS\=YES
+    export __IS_NOT_MACOS\=YES
+    export __IS_NOT_MACOS_macosx\=NO
+    export __IS_NOT_SIMULATOR\=NO
+    export __IS_NOT_SIMULATOR_simulator\=NO
+    export arch\=undefined_arch
+    export variant\=normal
+    /bin/sh -c /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Script-B53AF7AA75229DDB8D70D3EB.sh
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :shared:checkSandboxAndWriteProtection
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForAppleMain NO-SOURCE
+> Task :shared:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForCommonMain
+> Task :shared:prepareComposeResourcesTaskForCommonMain
+> Task :shared:generateResourceAccessorsForCommonMain
+> Task :shared:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForIosMain NO-SOURCE
+> Task :shared:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :shared:generateResourceAccessorsForIosSimulatorArm64Main NO-SOURCE
+> Task :shared:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForNativeMain NO-SOURCE
+> Task :shared:generateActualResourceCollectorsForIosSimulatorArm64Main
+> Task :shared:generateComposeResClass
+> Task :shared:generateExpectResourceCollectorsForCommonMain
+> Task :shared:compileKotlinIosSimulatorArm64 FROM-CACHE
+> Task :shared:linkDebugFrameworkIosSimulatorArm64
+warning: The number of threads 4 is more than the number of processors 3
+
+> Task :shared:assembleDebugAppleFrameworkForXcodeIosSimulatorArm64
+> Task :shared:createBuildSystemDirectory
+> Task :shared:symbolicLinkToAssembleDebugAppleFrameworkForXcodeIosSimulatorArm64
+> Task :shared:copyDsymForEmbedAndSignAppleFrameworkForXcode SKIPPED
+> Task :shared:checkCanSyncComposeResourcesForIos
+> Task :shared:iosArm64ResolveResourcesFromDependencies
+> Task :shared:convertXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForIosArm64Main NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForIosArm64Main NO-SOURCE
+> Task :shared:assembleIosArm64MainResources
+> Task :shared:iosArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources
+> Task :shared:iosArm64AggregateResources
+> Task :shared:iosSimulatorArm64ResolveResourcesFromDependencies
+> Task :shared:assembleIosSimulatorArm64MainResources
+> Task :shared:iosSimulatorArm64ResolveSelfResourcesCopyHierarchicalMultiplatformResources
+> Task :shared:iosSimulatorArm64AggregateResources
+> Task :shared:syncComposeResourcesForIos
+> Task :shared:embedAndSignAppleFrameworkForXcode SKIPPED
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run_2-1795959724254.json
+
+[Incubating] Problems report is available at: file:///Users/runner/work/quranforwomen/quranforwomen/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 12m 5s
+22 actionable tasks: 21 executed, 1 from cache
+
+MkDir /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_output/thinned (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    /bin/mkdir -p /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_output/thinned
+
+MkDir /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_output/unthinned (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    /bin/mkdir -p /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_output/unthinned
+
+Ld /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/__preview.dylib normal (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/quranforwomen/quranforwomen/android/shared/build/xcode-frameworks/Debug/iphonesimulator18.5 -install_name @rpath/QuranForWomen.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen_dependency_info.dat -o /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/__preview.dylib
+
+GenerateAssetSymbols /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Assets.xcassets (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Assets.xcassets --compile /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --minimum-deployment-target 16.0 --platform iphonesimulator --bundle-identifier com.quranforwomenapp --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/quran-uthmani.json /Users/runner/work/quranforwomen/quranforwomen/android/app/src/main/assets/quran-uthmani.json (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/quranforwomen/quranforwomen/android/app/src/main/assets/quran-uthmani.json /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app
+
+CpResource /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/prayer-bell.wav /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Resources/prayer-bell.wav (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Resources/prayer-bell.wav /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app
+
+CpResource /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/guidance.json /Users/runner/work/quranforwomen/quranforwomen/android/app/src/main/assets/guidance.json (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/quranforwomen/quranforwomen/android/app/src/main/assets/guidance.json /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app
+
+CpResource /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/dhikr-click.wav /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Resources/dhikr-click.wav (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Resources/dhikr-click.wav /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app
+
+CpResource /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/content.json /Users/runner/work/quranforwomen/quranforwomen/android/app/src/main/assets/content.json (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/quranforwomen/quranforwomen/android/app/src/main/assets/content.json /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app
+
+CpResource /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/affirmations.json /Users/runner/work/quranforwomen/quranforwomen/android/app/src/main/assets/affirmations.json (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/quranforwomen/quranforwomen/android/app/src/main/assets/affirmations.json /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app
+
+CpResource /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/PrivacyInfo.xcprivacy /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/PrivacyInfo.xcprivacy (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/PrivacyInfo.xcprivacy /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app
+
+CpResource /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/AmiriQuran-Regular.ttf /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Resources/AmiriQuran-Regular.ttf (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Resources/AmiriQuran-Regular.ttf /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app
+
+CpResource /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/AmiriQuran-OFL.txt /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Resources/AmiriQuran-OFL.txt (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Resources/AmiriQuran-OFL.txt /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app
+
+CompileAssetCatalogVariant thinned /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Assets.xcassets (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Assets.xcassets --compile /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --minimum-deployment-target 16.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver QuranForWomen normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QuranForWomen -Onone -enforce-exclusivity\=checked @/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/quranforwomen/quranforwomen/android/shared/build/xcode-frameworks/Debug/iphonesimulator18.5 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-generated-files.hmap -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-own-target-headers.hmap -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-project-headers.hmap -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen-Swift.h -working-directory /Users/runner/work/quranforwomen/quranforwomen/iosApp -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ QuranForWomen (in target 'QuranForWomen' from project 'QuranForWomen')
+EmitSwiftModule normal arm64 (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    
+/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomenUI.framework/Headers/QuranForWomenUI.h:8469:16: warning: imported declaration 'QFWUIUi_graphicsPathSegmentType' could not be mapped to 'Ui_graphicsPathSegment.Type_'
+__attribute__((swift_name("Ui_graphicsPathSegment.Type_")))
+               ^
+/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomenUI.framework/Headers/QuranForWomenUI.h:8469:16: note: please report this issue to the owners of 'QuranForWomenUI'
+__attribute__((swift_name("Ui_graphicsPathSegment.Type_")))
+               ^
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'QuranForWomen' from project 'QuranForWomen')
+SwiftCompile normal arm64 /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    
+
+SwiftCompile normal arm64 Compiling\ AppDelegate.swift /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/AppDelegate.swift (in target 'QuranForWomen' from project 'QuranForWomen')
+
+SwiftCompile normal arm64 /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/AppDelegate.swift (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    
+
+LinkAssetCatalog /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Assets.xcassets (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-linkAssetCatalog --thinned /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app --plist-output /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/Assets.car (in target 'QuranForWomen' from project 'QuranForWomen')
+note: Emplaced /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/AppIcon76x76@2x~ipad.png (in target 'QuranForWomen' from project 'QuranForWomen')
+note: Emplaced /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/AppIcon60x60@2x.png (in target 'QuranForWomen' from project 'QuranForWomen')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for QuranForWomen (in target 'QuranForWomen' from project 'QuranForWomen')
+
+SwiftDriver\ Compilation\ Requirements QuranForWomen normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QuranForWomen -Onone -enforce-exclusivity\=checked @/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/quranforwomen/quranforwomen/android/shared/build/xcode-frameworks/Debug/iphonesimulator18.5 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-generated-files.hmap -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-own-target-headers.hmap -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-project-headers.hmap -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen-Swift.h -working-directory /Users/runner/work/quranforwomen/quranforwomen/iosApp -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/Info.plist /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Info.plist (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-infoPlistUtility /Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/assetcatalog_generated_info.plist -o /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/Info.plist
+
+SwiftMergeGeneratedHeaders /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/QuranForWomen-Swift.h /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen-Swift.h (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen-Swift.h -o /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/QuranForWomen-Swift.h
+
+Copy /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.swiftmodule (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.swiftmodule /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.swiftdoc (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.swiftdoc /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.abi.json (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.abi.json /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.swiftsourceinfo (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.swiftsourceinfo /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift (in target 'QuranForWomen' from project 'QuranForWomen')
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'QuranForWomen' from project 'QuranForWomen')
+
+SwiftDriver\ Compilation QuranForWomen normal arm64 com.apple.xcode.tools.swift.compiler (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name QuranForWomen -Onone -enforce-exclusivity\=checked @/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/quranforwomen/quranforwomen/android/shared/build/xcode-frameworks/Debug/iphonesimulator18.5 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-generated-files.hmap -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-own-target-headers.hmap -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-project-headers.hmap -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen-Swift.h -working-directory /Users/runner/work/quranforwomen/quranforwomen/iosApp -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/QuranForWomen.debug.dylib normal (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/quranforwomen/quranforwomen/android/shared/build/xcode-frameworks/Debug/iphonesimulator18.5 -filelist /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.LinkFileList -install_name @rpath/QuranForWomen.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.swiftmodule -framework QuranForWomenUI -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/QuranForWomen.debug.dylib
+ld: warning: object file (/Users/runner/work/quranforwomen/quranforwomen/android/shared/build/xcode-frameworks/Debug/iphonesimulator18.5/QuranForWomenUI.framework/QuranForWomenUI[1726](libicu.icudtl_dat.o)) was built for newer 'iOS-simulator' version (17.2) than being linked (16.0)
+
+ConstructStubExecutorLinkFileList /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-ExecutorLinkFileList-normal-arm64.txt (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    construct-stub-executor-link-file-list /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/QuranForWomen.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'QuranForWomen' from project 'QuranForWomen')
+
+Ld /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/QuranForWomen normal (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/quranforwomen/quranforwomen/android/shared/build/xcode-frameworks/Debug/iphonesimulator18.5 -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/QuranForWomen.debug.dylib -o /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/QuranForWomen
+
+ExtractAppIntentsMetadata (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name QuranForWomen --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.quranforwomenapp --output /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app --target-triple arm64-apple-ios16.0-simulator --binary-file /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/QuranForWomen --dependency-file /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen_dependency_info.dat --stringsdata-file /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.SwiftFileList --metadata-file-list /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/Objects-normal/arm64/QuranForWomen.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-11-29 13:54:39.286 appintentsmetadataprocessor[23495:63391] Starting appintentsmetadataprocessor export
+2026-11-29 13:54:39.296 appintentsmetadataprocessor[23495:63391] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/QuranForWomen.debug.dylib --scan-folder /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/Frameworks --scan-folder /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/PlugIns --scan-folder /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/SystemExtensions --scan-folder /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/Info.plist --temp-dir-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/ssu --bundle-id com.quranforwomenapp --product-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app --extracted-metadata-path /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app/Metadata.appintents --metadata-file-list /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Intermediates.noindex/QuranForWomen.build/Debug-iphonesimulator/QuranForWomen.build/QuranForWomen.DependencyMetadataFileList --archive-ssu-assets
+2026-11-29 13:54:39.343 appintentsnltrainingprocessor[23496:63392] Parsing options for appintentsnltrainingprocessor
+2026-11-29 13:54:39.348 appintentsnltrainingprocessor[23496:63392] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-RegisterExecutionPolicyException /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app
+
+Validate /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    builtin-validationUtility /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app (in target 'QuranForWomen' from project 'QuranForWomen')
+    cd /Users/runner/work/quranforwomen/quranforwomen/iosApp
+    /usr/bin/touch -c /Users/runner/work/quranforwomen/quranforwomen/iosApp/build/Build/Products/Debug-iphonesimulator/QuranForWomen.app
+
+note: Run script build phase 'Compile the shared Kotlin' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'QuranForWomen' from project 'QuranForWomen')
+** BUILD SUCCEEDED **
+
