@@ -27,9 +27,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
-import java.util.Locale
+import com.quranforwomen.app.time.ZonedDateTime
+import com.quranforwomen.app.time.DateTimeFormatter
+import com.quranforwomen.app.platform.Locale
 
 /** Brand colours for the home screen widgets, matching the verse widget. */
 internal object WidgetColors {
@@ -44,7 +44,7 @@ internal object WidgetColors {
 @Composable
 internal fun WidgetEyebrow(text: String) {
     Text(
-        text.uppercase(Locale.getDefault()),
+        text.uppercase(),
         maxLines = 1,
         style = TextStyle(color = WidgetColors.gold, fontSize = 10.sp, fontWeight = FontWeight.Medium),
     )

@@ -35,7 +35,7 @@ import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import com.quranforwomen.app.AppGraph
 import com.quranforwomen.app.data.Dua
-import java.time.LocalDate
+import com.quranforwomen.app.time.LocalDate
 
 /** Today's dua, the same one as the Today screen. Tapping opens it. */
 class DuaWidget : GlanceAppWidget() {

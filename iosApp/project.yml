@@ -1,0 +1,46 @@
+# The iPhone app. XcodeGen turns this into QuranForWomen.xcodeproj (run `xcodegen` in this
+# folder on a Mac; CI does it on every build). Everything the app shows is the shared Kotlin
+# in ../android/shared, compiled into QuranForWomenUI.framework by the build phase below;
+# Swift only starts it.
+name: QuranForWomen
+options:
+  bundleIdPrefix: com.quranforwomen
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  QuranForWomen:
+    type: application
+    platform: iOS
+    sources:
+      - path: QuranForWomen
+      # The Quran text, duas, guidance and affirmation cards, bundled as on Android.
+      - path: ../android/app/src/main/assets/quran-uthmani.json
+        buildPhase: resources
+      - path: ../android/app/src/main/assets/content.json
+        buildPhase: resources
+      - path: ../android/app/src/main/assets/guidance.json
+        buildPhase: resources
+      - path: ../android/app/src/main/assets/affirmations.json
+        buildPhase: resources
+    preBuildScripts:
+      - name: Compile the shared Kotlin
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/../android"
+          ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.quranforwomen.app
+        PRODUCT_NAME: QuranForWomen
+        INFOPLIST_FILE: QuranForWomen/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../android/shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: "$(inherited) -framework QuranForWomenUI"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"

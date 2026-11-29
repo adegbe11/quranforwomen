@@ -34,7 +34,7 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.quranforwomen.app.AppGraph
 import com.quranforwomen.app.MainActivity
-import java.time.LocalDate
+import com.quranforwomen.app.time.LocalDate
 
 /** Today's verse on the home screen: the Arabic, her translation, and the reference. Tapping opens it. */
 class VerseWidget : GlanceAppWidget() {
