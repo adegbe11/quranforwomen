@@ -60,22 +60,29 @@ jobs:
           grep -q "BEGIN PRIVATE KEY" "$OUTKEY" || { echo "::error::ASC_KEY_P8_BASE64 ($SIZE characters) does not hold a .p8 private key"; exit 1; }
           echo "Key ready"
 
-      - name: Archive (signed automatically with your team)
-        working-directory: iosApp
+      # Xcode 26 can ship without the iOS platform; without it there is nothing to build for.
+      - name: Install the iOS platform
+        run: |
+          xcodebuild -showsdks | grep -q iphoneos || xcodebuild -downloadPlatform iOS
+          xcodebuild -showsdks | grep iphoneos
+
+      # An automatically signed archive needs a registered device. App Store builds do not,
+      # so a distribution certificate and profile are made for this run and removed after.
+      - name: App Store signing (fresh certificate and profile for this run)
         env:
-          TEAM: ${{ secrets.APPLE_TEAM_ID }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          set -o pipefail
-          xcodebuild -project QuranForWomen.xcodeproj -scheme QuranForWomen -configuration Release \
-            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            archive 2>&1 | tee archive.log | grep -E "error:|\*\* ARCHIVE" || true
-          test -d "$RUNNER_TEMP/App.xcarchive"
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography
+          ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" python3 iosApp/scripts/ci_signing.py setup
+
+      - name: Archive
+        working-directory: iosApp
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          xcodebuild -project QuranForWomen.xcodeproj -scheme QuranForWomen -configuration Release             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive"             DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}"             CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Apple Distribution" PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME"             OTHER_CODE_SIGN_FLAGS="--keychain $RUNNER_TEMP/ci.keychain-db"             archive 2>&1 | tee archive.log | grep -E "error:|Signing|ARCHIVE" || true
+          grep -q "ARCHIVE SUCCEEDED" archive.log || { echo "---- last 150 lines ----"; tail -150 archive.log; exit 1; }
 
       - name: Upload to App Store Connect (TestFlight)
         env:
@@ -89,16 +96,24 @@ jobs:
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
             <key>destination</key><string>upload</string>
-            <key>signingStyle</key><string>automatic</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
             <key>teamID</key><string>${TEAM}</string>
+            <key>provisioningProfiles</key><dict><key>com.quranforwomenapp</key><string>${PROFILE_NAME}</string></dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
-          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -30
+          set -o pipefail
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive"             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export"             -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tail -40
+
+      - name: Remove this run's certificate and profile
+        if: always()
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          [ -f "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" ] || exit 0
+          ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" python3 iosApp/scripts/ci_signing.py cleanup || true
 
       - name: Remove the key
         if: always()
