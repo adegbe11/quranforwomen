@@ -139,6 +139,9 @@ jobs:
           sleep 20
           xcrun simctl io "$DEVICE" screenshot screenshots/0-welcome.png
           if ! xcrun simctl spawn "$DEVICE" launchctl list | grep -q $APP; then
+            # Why it stopped: the crash report and the app's own log lines.
+            cp ~/Library/Logs/DiagnosticReports/QuranForWomen*.ips screenshots/ 2>/dev/null || true
+            xcrun simctl spawn "$DEVICE" log show --last 5m --style compact --predicate 'process == "QuranForWomen"' > screenshots/oslog.txt 2>&1 || true
             msg=$(tail -80 console.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
             echo "::error title=The app stopped::$msg"
             exit 1
@@ -158,14 +161,16 @@ jobs:
             echo "::error title=The app stopped::$msg"
           fi
 
-      - name: Publish the screenshots to the ios-screenshots branch
+      - name: Publish the screenshots and logs to the ios-screenshots branch
         if: always()
         working-directory: iosApp
         run: |
-          # full-size PNGs, readable at raw.githubusercontent.com without signing in
-          ls screenshots/*.png > /dev/null 2>&1 || exit 0
-          cp -r screenshots /tmp/shots
-          cp console.log /tmp/shots/ || true
+          # full-size PNGs and the logs, readable without signing in
+          mkdir -p /tmp/shots
+          cp -r screenshots/. /tmp/shots/ 2>/dev/null || true
+          cp console.log /tmp/shots/ 2>/dev/null || true
+          grep -E "error:|warning: .*QuranForWomen|BUILD|\*\* " xcode.log > /tmp/shots/xcode-errors.log 2>/dev/null || true
+          tail -300 xcode.log > /tmp/shots/xcode-tail.log 2>/dev/null || true
           cd /tmp/shots
           git init -q -b ios-screenshots
           git config user.name "github-actions"
