@@ -160,7 +160,10 @@ jobs:
             sleep 35
             xcrun simctl io "$DEVICE" screenshot "screenshots/$n-$name.png"
             # what every thread of the app is doing right now, to find a screen that never draws
-            xcrun simctl spawn "$DEVICE" log show --last 2m --style compact --predicate 'eventMessage CONTAINS "QFW-ERROR"' > "screenshots/$n-$name-errors.txt" 2>&1 || true
+            DATA=$(xcrun simctl get_app_container "$DEVICE" $APP data 2>/dev/null || true)
+            if [ -n "$DATA" ] && [ -f "$DATA/Documents/last-error.txt" ]; then
+              mv "$DATA/Documents/last-error.txt" "screenshots/$n-$name-error.txt"
+            fi
             n=$((n + 1))
           done
           if ! xcrun simctl spawn "$DEVICE" launchctl list | grep -q $APP; then

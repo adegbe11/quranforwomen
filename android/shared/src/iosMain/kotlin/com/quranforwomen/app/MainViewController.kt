@@ -38,8 +38,11 @@ object IosApp {
             var e: Throwable? = t
             val lines = mutableListOf<String>()
             while (e != null && lines.size < 6) { lines += e.toString(); e = e.cause }
-            platform.Foundation.NSLog("QFW-ERROR %@", lines.joinToString(" <- caused by "))
-            println("QFW-ERROR " + lines.joinToString(" <- caused by "))
+            // Kept in a file, since the app ends before buffered output is written.
+            runCatching {
+                val file = com.quranforwomen.app.platform.File(IosContext.appFilesDir, "last-error.txt")
+                file.writeText(lines.joinToString(" <- caused by "))
+            }
         }
         Notifications.createChannels(IosContext)
         val g = graph
