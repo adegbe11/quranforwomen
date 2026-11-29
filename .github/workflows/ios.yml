@@ -135,13 +135,14 @@ jobs:
           mkdir -p screenshots
           APP=com.quranforwomen.app
           # first launch as a new reader: the welcome
-          xcrun simctl launch --console-pty "$DEVICE" $APP > console.log 2>&1 &
+          xcrun simctl launch --stdout="$PWD/screenshots/stdout.txt" --stderr="$PWD/screenshots/stderr.txt" "$DEVICE" $APP > console.log 2>&1
           sleep 20
           xcrun simctl io "$DEVICE" screenshot screenshots/0-welcome.png
           if ! xcrun simctl spawn "$DEVICE" launchctl list | grep -q $APP; then
             # Why it stopped: the crash report and the app's own log lines.
-            cp ~/Library/Logs/DiagnosticReports/QuranForWomen*.ips screenshots/ 2>/dev/null || true
-            xcrun simctl spawn "$DEVICE" log show --last 5m --style compact --predicate 'process == "QuranForWomen"' > screenshots/oslog.txt 2>&1 || true
+            ls -la ~/Library/Logs/DiagnosticReports/ > screenshots/reports.txt 2>&1 || true
+            find ~/Library/Logs/DiagnosticReports -newer project.yml -name "*.ips" -exec cp {} screenshots/ \; 2>/dev/null || true
+            xcrun simctl spawn "$DEVICE" log show --last 5m --style compact --predicate 'processImagePath CONTAINS "QuranForWomen" OR eventMessage CONTAINS "QuranForWomen"' > screenshots/oslog.txt 2>&1 || true
             msg=$(tail -80 console.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
             echo "::error title=The app stopped::$msg"
             exit 1
