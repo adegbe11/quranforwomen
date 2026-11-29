@@ -25,6 +25,8 @@ actual fun PlatformContext.prefsFile(name: String): SharedPreferences =
 
 actual val ioDispatcher: CoroutineDispatcher get() = Dispatchers.IO
 
+actual val cardDispatcher: CoroutineDispatcher get() = Dispatchers.Default
+
 actual fun elapsedRealtime(): Long = SystemClock.elapsedRealtime()
 
 actual fun httpGetText(url: String, timeoutMs: Int): String {

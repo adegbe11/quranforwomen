@@ -213,7 +213,7 @@ fun CardsScreen(startId: String? = null) {
                 Column(verticalArrangement = Arrangement.spacedBy(Space.s)) {
                     PrimaryButton("Share", onClick = {
                         scope.launch {
-                            val bmp = withContext(Dispatchers.Default) { CardArt.onPaper(Deck.render(context, current, back, 1080)) }
+                            val bmp = withContext(cardDispatcher) { CardArt.onPaper(Deck.render(context, current, back, 1080)) }
                             shareOrSave(context, bmp, current.id, save = false)
                         }
                     })
@@ -221,7 +221,7 @@ fun CardsScreen(startId: String? = null) {
                         TintedButton(if (back) "Show Arabic" else "Show meaning", onClick = { flipped[current.id] = !back }, modifier = Modifier.weight(1f))
                         TintedButton("Save image", onClick = {
                             scope.launch {
-                                val bmp = withContext(Dispatchers.Default) { CardArt.onPaper(Deck.render(context, current, back, 1080)) }
+                                val bmp = withContext(cardDispatcher) { CardArt.onPaper(Deck.render(context, current, back, 1080)) }
                                 shareOrSave(context, bmp, current.id, save = true)
                             }
                         }, modifier = Modifier.weight(1f))
@@ -245,10 +245,10 @@ internal fun FlipCard(key: Any, title: String, back: Boolean, widthPx: Int, rend
     val rotation by animateFloatAsState(if (back) 180f else 0f, tween(450), label = "flip")
     val showBack = rotation > 90f
     val front by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, key, widthPx) {
-        value = withContext(Dispatchers.Default) { render(false, widthPx) }
+        value = withContext(cardDispatcher) { render(false, widthPx) }
     }
     val reverse by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, key, widthPx, showBack) {
-        if (showBack) value = withContext(Dispatchers.Default) { render(true, widthPx) }
+        if (showBack) value = withContext(cardDispatcher) { render(true, widthPx) }
     }
     val image = if (showBack) reverse ?: front else front
     Box(

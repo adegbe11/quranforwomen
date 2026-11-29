@@ -304,7 +304,7 @@ private fun DailyVerseCard(ref: VerseRef) {
 
     fun picture(save: Boolean) {
         scope.launch {
-            val bmp = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            val bmp = kotlinx.coroutines.withContext(cardDispatcher) {
                 com.quranforwomen.app.ui.components.CardArt.renderTileCard(context, "Verse of the day", arabic, translation, reference)
             }
             com.quranforwomen.app.feature.cards.shareOrSave(context, bmp, "verse-${ref.surah}-${ref.ayah}", save)

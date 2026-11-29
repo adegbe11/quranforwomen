@@ -121,7 +121,7 @@ fun AffirmationsScreen(startDay: Int? = null) {
                 val back = flipped[page] == true
                 fun picture(save: Boolean) {
                     scope.launch {
-                        val bmp = withContext(Dispatchers.Default) { Affirmations.render(context, graph, current, page + 1, back, 1080) }
+                        val bmp = withContext(cardDispatcher) { Affirmations.render(context, graph, current, page + 1, back, 1080) }
                         shareOrSave(context, bmp, "affirmation-day-${page + 1}", save)
                     }
                 }

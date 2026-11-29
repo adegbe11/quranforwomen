@@ -33,6 +33,12 @@ expect fun PlatformContext.readAssetText(name: String): String
 /** A named settings file. Same names and keys as the Android SharedPreferences, so data carries over. */
 expect fun PlatformContext.prefsFile(name: String): SharedPreferences
 
+/**
+ * Where share cards are drawn. Android: a background thread. iPhone: the main thread, since the
+ * iPhone text engine's font cache is shared with the screen and is not safe across threads.
+ */
+expect val cardDispatcher: CoroutineDispatcher
+
 /** A dispatcher for disk and network work. */
 expect val ioDispatcher: CoroutineDispatcher
 

@@ -96,7 +96,7 @@ fun TodaysCardsShelf(modifier: Modifier = Modifier, tileWidth: Dp = 128.dp, cont
         items(items, key = { it.key }) { item ->
             val image by produceState<ImageBitmap?>(null, item.key, px) {
                 // Drawn at twice the size so the miniature stays sharp.
-                value = withContext(Dispatchers.Default) { item.draw(context, graph, px * 2) }
+                value = withContext(cardDispatcher) { item.draw(context, graph, px * 2) }
             }
             Column(
                 Modifier

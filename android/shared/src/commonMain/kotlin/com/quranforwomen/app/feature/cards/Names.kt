@@ -88,7 +88,7 @@ fun NamesScreen(start: Int? = null) {
             val back = flipped[page] == true
             fun picture(save: Boolean) {
                 scope.launch {
-                    val bmp = withContext(Dispatchers.Default) { NameCards.render(context, graph, current, back, 1080) }
+                    val bmp = withContext(cardDispatcher) { NameCards.render(context, graph, current, back, 1080) }
                     shareOrSave(context, bmp, "name-${current.number}", save)
                 }
             }

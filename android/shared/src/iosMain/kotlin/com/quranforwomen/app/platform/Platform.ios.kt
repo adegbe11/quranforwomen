@@ -92,6 +92,8 @@ actual fun PlatformContext.prefsFile(name: String): SharedPreferences {
 
 actual val ioDispatcher: CoroutineDispatcher get() = Dispatchers.IO
 
+actual val cardDispatcher: CoroutineDispatcher get() = Dispatchers.Main
+
 actual fun elapsedRealtime(): Long = (NSProcessInfo.processInfo.systemUptime * 1000).toLong()
 
 /** Waits for a URL session task. Called only off the main thread. */

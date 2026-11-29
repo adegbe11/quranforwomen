@@ -252,7 +252,7 @@ internal fun ShareStudioSheet(
     val previews = remember { mutableStateMapOf<ShareStyle, androidx.compose.ui.graphics.ImageBitmap>() }
     LaunchedEffect(arabic, translation) {
         for (style in ShareStyle.entries) {
-            val bmp = withContext(Dispatchers.Default) { renderShareCard(context, arabic, translation, reference, style, scale = 1f) }
+            val bmp = withContext(cardDispatcher) { renderShareCard(context, arabic, translation, reference, style, scale = 1f) }
             previews[style] = bmp
         }
     }
@@ -309,9 +309,8 @@ internal fun ShareStudioSheet(
             onClick = {
                 lastStyle = chosen
                 scope.launch {
-                    val file = withContext(ioDispatcher) {
-                        saveShareCard(context, renderShareCard(context, arabic, translation, reference, chosen))
-                    }
+                    val card = withContext(cardDispatcher) { renderShareCard(context, arabic, translation, reference, chosen) }
+                    val file = withContext(ioDispatcher) { saveShareCard(context, card) }
                     context.shareFile(file, "image/png", shareTitle)
                     onDismiss()
                 }
