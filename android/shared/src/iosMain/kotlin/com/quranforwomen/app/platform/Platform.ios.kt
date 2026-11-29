@@ -87,9 +87,9 @@ actual fun elapsedRealtime(): Long = (NSProcessInfo.processInfo.systemUptime * 1
 
 /** Waits for a URL session task. Called only off the main thread. */
 private fun fetch(url: String, timeoutMs: Int): NSData {
-    val request = NSMutableURLRequest.requestWithURL(NSURL.URLWithString(url) ?: error("Bad URL"))
-    request.timeoutInterval = timeoutMs / 1000.0
-    request.setValue("application/json", forHTTPHeaderField = "Accept")
+    val request = NSMutableURLRequest(uRL = NSURL.URLWithString(url) ?: error("Bad URL"))
+    request.setTimeoutInterval(timeoutMs / 1000.0)
+    request.addValue("application/json", forHTTPHeaderField = "Accept")
     val done = dispatch_semaphore_create(0)
     var body: NSData? = null
     var status = 0L
