@@ -1,27 +1,20 @@
-name: iOS release to TestFlight
-
-# Archives the iPhone app, signs it with Apple's automatic signing and uploads
-# it to App Store Connect, where it appears in TestFlight and can be submitted
-# for review. Run it by hand from the Actions tab.
+# Quran for Women for iPhone: build on a cloud Mac, sign with the App Store Connect API key,
+# and upload to TestFlight. Run it from the Actions tab ("Run workflow").
+# The same steps that ship Pop or Keep.
 #
-# It needs five repository secrets, created once in GitHub (Settings ->
-# Secrets and variables -> Actions), from the Apple Developer account:
-#   APPLE_TEAM_ID       the 10-character Team ID (developer.apple.com -> Membership)
-#   ASC_KEY_ID          an App Store Connect API key's Key ID
-#   ASC_ISSUER_ID       the Issuer ID shown above the keys list
-#   ASC_KEY_P8_BASE64   the downloaded AuthKey_XXXX.p8 file, base64-encoded
-# The key needs the App Manager role. Nothing here prints or stores them.
+# Repository secrets it needs (Settings → Secrets and variables → Actions):
+#   APPLE_TEAM_ID           your 10-character Team ID (developer.apple.com → Membership)
+#   ASC_KEY_ID              App Store Connect API key ID
+#   ASC_ISSUER_ID           App Store Connect API issuer ID
+#   ASC_KEY_P8_BASE64       the .p8 key file, base64-encoded
+name: iPhone → TestFlight
+
 on:
   workflow_dispatch:
-    inputs:
-      build_number:
-        description: "Build number (must go up with every upload)"
-        required: true
-        default: "1"
 
 jobs:
-  release:
-    runs-on: macos-15
+  build:
+    runs-on: macos-26
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +26,12 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Apple only accepts builds made with Xcode 26 or later (iOS 26 SDK) since April 28, 2026.
+      - name: Pick the newest Xcode 26
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          xcodebuild -version | tee /dev/stderr | grep -q "Xcode 2[6-9]"
+
       - name: Generate the Xcode project
         working-directory: iosApp
         run: |
@@ -40,51 +39,69 @@ jobs:
           brew install xcodegen
           xcodegen generate
 
-      - name: Put the App Store Connect key in place
+      - name: App Store Connect key
         env:
           ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
         run: |
-          mkdir -p ~/private_keys
-          echo "$ASC_KEY_P8_BASE64" | base64 --decode > ~/private_keys/AuthKey_$ASC_KEY_ID.p8
+          mkdir -p "$RUNNER_TEMP/keys"
+          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
 
-      - name: Archive
+      - name: Archive (signed automatically with your team)
         working-directory: iosApp
         env:
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
+          set -o pipefail
           xcodebuild -project QuranForWomen.xcodeproj -scheme QuranForWomen -configuration Release \
-            -destination 'generic/platform=iOS' -archivePath build/QuranForWomen.xcarchive \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="${{ github.event.inputs.build_number }}" \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
             -allowProvisioningUpdates \
-            -authenticationKeyPath ~/private_keys/AuthKey_$ASC_KEY_ID.p8 \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            archive
+            archive 2>&1 | tee archive.log | grep -E "error:|\*\* ARCHIVE" || true
+          test -d "$RUNNER_TEMP/App.xcarchive"
 
-      - name: Upload to App Store Connect
-        working-directory: iosApp
+      - name: Upload to App Store Connect (TestFlight)
         env:
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          cat > ExportOptions.plist <<EOF
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
             <key>destination</key><string>upload</string>
-            <key>teamID</key><string>$APPLE_TEAM_ID</string>
             <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>${TEAM}</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
-          EOF
-          xcodebuild -exportArchive -archivePath build/QuranForWomen.xcarchive -exportOptionsPlist ExportOptions.plist \
-            -exportPath build/export -allowProvisioningUpdates \
-            -authenticationKeyPath ~/private_keys/AuthKey_$ASC_KEY_ID.p8 \
-            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -30
 
       - name: Remove the key
         if: always()
-        run: rm -rf ~/private_keys
+        run: rm -rf "$RUNNER_TEMP/keys"
+
+      - name: Publish the archive log on failure
+        if: failure()
+        run: |
+          mkdir -p /tmp/rl && cp iosApp/archive.log /tmp/rl/ 2>/dev/null || echo "no log" > /tmp/rl/archive.log
+          grep -E "error:|warning: .*signing|\*\* " iosApp/archive.log > /tmp/rl/errors.log 2>/dev/null || true
+          cd /tmp/rl
+          git init -q -b ios-release-logs
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Release build log for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ios-release-logs
+    permissions:
+      contents: write
