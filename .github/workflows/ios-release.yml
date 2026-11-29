@@ -45,7 +45,20 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
-          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+          IN="$RUNNER_TEMP/keys/in.txt"
+          OUTKEY="$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s' "$ASC_KEY_P8_BASE64" > "$IN"
+          SIZE=$(wc -c < "$IN" | tr -d ' ')
+          if [ "$SIZE" -eq 0 ]; then echo "::error::The ASC_KEY_P8_BASE64 secret is empty"; exit 1; fi
+          # The secret may be the base64 text, or the .p8 file pasted as it is.
+          if grep -q "BEGIN PRIVATE KEY" "$IN"; then
+            tr -d '\r' < "$IN" > "$OUTKEY"
+          else
+            tr -d ' \r\n\t' < "$IN" | base64 --decode > "$OUTKEY" 2>/dev/null || { echo "::error::ASC_KEY_P8_BASE64 is not valid base64 ($SIZE characters)"; exit 1; }
+          fi
+          rm -f "$IN"
+          grep -q "BEGIN PRIVATE KEY" "$OUTKEY" || { echo "::error::ASC_KEY_P8_BASE64 ($SIZE characters) does not hold a .p8 private key"; exit 1; }
+          echo "Key ready"
 
       - name: Archive (signed automatically with your team)
         working-directory: iosApp
