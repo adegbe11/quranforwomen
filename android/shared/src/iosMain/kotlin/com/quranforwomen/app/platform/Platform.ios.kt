@@ -78,8 +78,17 @@ actual fun PlatformContext.readAssetText(name: String): String {
 }
 
 private val prefsFiles = HashMap<String, SharedPreferences>()
+private val prefsLock = platform.Foundation.NSLock()
 
-actual fun PlatformContext.prefsFile(name: String): SharedPreferences = prefsFiles.getOrPut(name) { IosPrefs(name) }
+/** Stores open settings files from any thread, so the map is guarded. */
+actual fun PlatformContext.prefsFile(name: String): SharedPreferences {
+    prefsLock.lock()
+    try {
+        return prefsFiles.getOrPut(name) { IosPrefs(name) }
+    } finally {
+        prefsLock.unlock()
+    }
+}
 
 actual val ioDispatcher: CoroutineDispatcher get() = Dispatchers.IO
 

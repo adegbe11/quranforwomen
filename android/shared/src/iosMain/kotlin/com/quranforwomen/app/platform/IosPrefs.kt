@@ -9,7 +9,7 @@ import platform.Foundation.NSUserDefaults
  */
 internal class IosPrefs(private val name: String) : SharedPreferences {
     private val defaults: NSUserDefaults = NSUserDefaults(suiteName = "qfw.$name")
-    private val listeners = mutableListOf<SharedPreferences.OnSharedPreferenceChangeListener>()
+    @kotlin.concurrent.Volatile private var listeners = listOf<SharedPreferences.OnSharedPreferenceChangeListener>()
 
     override fun getBoolean(key: String, default: Boolean): Boolean =
         if (defaults.objectForKey(key) == null) default else defaults.boolForKey(key)
@@ -36,11 +36,11 @@ internal class IosPrefs(private val name: String) : SharedPreferences {
     override fun edit(): SharedPreferences.Editor = Editor()
 
     override fun registerOnSharedPreferenceChangeListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
-        listeners += listener
+        listeners = listeners + listener
     }
 
     override fun unregisterOnSharedPreferenceChangeListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
-        listeners -= listener
+        listeners = listeners - listener
     }
 
     private inner class Editor : SharedPreferences.Editor {
@@ -79,7 +79,7 @@ internal class IosPrefs(private val name: String) : SharedPreferences {
             val keys = changes.map { it.first }
             changes.clear()
             clearFirst = false
-            val snapshot = listeners.toList()
+            val snapshot = listeners
             keys.forEach { key -> snapshot.forEach { it.onSharedPreferenceChanged(this@IosPrefs, key) } }
             return true
         }

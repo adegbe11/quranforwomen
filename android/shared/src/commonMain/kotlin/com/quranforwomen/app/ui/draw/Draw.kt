@@ -46,10 +46,13 @@ object CardFonts {
     /** The Quran's Arabic face. */
     var arabic: FontFamily = FontFamily.Serif
 
-    private val measurers = HashMap<FontFamily.Resolver, TextMeasurer>()
+    /**
+     * A fresh measurer for each use: cards are drawn on several background threads at once,
+     * and a TextMeasurer and its cache must not be shared between threads.
+     */
     internal fun measurer(): TextMeasurer {
         val r = resolver ?: error("Card fonts are not ready")
-        return measurers.getOrPut(r) { TextMeasurer(r, Density(1f), LayoutDirection.Ltr, cacheSize = 0) }
+        return TextMeasurer(r, Density(1f), LayoutDirection.Ltr, cacheSize = 0)
     }
 }
 
