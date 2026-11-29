@@ -1,0 +1,3 @@
+/Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen.xcodeproj: error: Communication with Apple failed: Your team has no devices from which to generate a provisioning profile. Connect a device to use or manually add device IDs in Certificates, Identifiers & Profiles. https://developer.apple.com/account/ (in target 'QuranForWomen' from project 'QuranForWomen')
+/Users/runner/work/quranforwomen/quranforwomen/iosApp/QuranForWomen.xcodeproj: error: No profiles for 'com.quranforwomenapp' were found: Xcode couldn't find any iOS App Development provisioning profiles matching 'com.quranforwomenapp'. (in target 'QuranForWomen' from project 'QuranForWomen')
+** ARCHIVE FAILED **
