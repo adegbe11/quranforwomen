@@ -157,7 +157,8 @@ jobs:
             # a debug build on a machine with no graphics card is slow: one picture early, one late
             sleep 20
             xcrun simctl io "$DEVICE" screenshot "screenshots/$n-$name-a.png"
-            sleep 35
+            # the first screen waits long enough for a full stack trace to be written
+            if [ $n -eq 1 ]; then sleep 180; else sleep 35; fi
             xcrun simctl io "$DEVICE" screenshot "screenshots/$n-$name.png"
             # what every thread of the app is doing right now, to find a screen that never draws
             DATA=$(xcrun simctl get_app_container "$DEVICE" $APP data 2>/dev/null || true)

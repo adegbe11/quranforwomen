@@ -43,6 +43,8 @@ object IosApp {
             runCatching {
                 val file = com.quranforwomen.app.platform.File(IosContext.appFilesDir, "last-error.txt")
                 file.writeText(lines.joinToString(" <- caused by "))
+                // Then where it happened. Symbolicating takes a while in a debug build.
+                file.writeText(lines.joinToString(" <- caused by ") + "\n\n" + t.stackTraceToString().lines().take(60).joinToString("\n"))
             }
         }
         Notifications.createChannels(IosContext)
