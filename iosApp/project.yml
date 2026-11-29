@@ -4,7 +4,7 @@
 # Swift only starts it.
 name: QuranForWomen
 options:
-  bundleIdPrefix: com.quranforwomen
+  bundleIdPrefix: com.quranforwomenapp
   deploymentTarget:
     iOS: "16.0"
 settings:
@@ -34,7 +34,7 @@ targets:
           ./gradlew :shared:embedAndSignAppleFrameworkForXcode
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.quranforwomen.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.quranforwomenapp
         PRODUCT_NAME: QuranForWomen
         INFOPLIST_FILE: QuranForWomen/Info.plist
         TARGETED_DEVICE_FAMILY: "1"
