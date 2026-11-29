@@ -31,6 +31,16 @@ object IosApp {
 
     /** Called once at launch, before the first screen. */
     fun start() {
+        // An uncaught error is written out in one short line (the full trace takes minutes to
+        // symbolicate in a debug build, which freezes the screen first).
+        @OptIn(kotlin.experimental.ExperimentalNativeApi::class)
+        kotlin.native.setUnhandledExceptionHook { t ->
+            var e: Throwable? = t
+            val lines = mutableListOf<String>()
+            while (e != null && lines.size < 6) { lines += e.toString(); e = e.cause }
+            platform.Foundation.NSLog("QFW-ERROR %@", lines.joinToString(" <- caused by "))
+            println("QFW-ERROR " + lines.joinToString(" <- caused by "))
+        }
         Notifications.createChannels(IosContext)
         val g = graph
         // Read the bundled Quran and duas off the main thread while the launch screen shows.
