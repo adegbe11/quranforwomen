@@ -24,6 +24,8 @@ jobs:
   kotlin:
     name: Compile the shared code for iPhone
     runs-on: macos-15
+    permissions:
+      contents: write
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -54,11 +56,22 @@ jobs:
         working-directory: android
         run: |
           grep -E "^e: |What went wrong|Could not resolve|> " build.log | sed 's#file:///Users/runner/work/[^/]*/[^/]*/android/##' | sort -u > errors.txt || true
-          split -l 40 errors.txt chunk_
-          for f in chunk_*; do
-            msg=$(sed 's/%/%25/g' "$f" | awk '{printf "%s%%0A", $0}')
-            echo "::error title=Kotlin (iOS)::$msg"
-          done
+          head -c 3000 errors.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' > first.txt
+          echo "::error title=Kotlin (iOS)::$(cat first.txt)"
+
+      - name: Publish the build log to the ios-logs branch
+        if: always()
+        working-directory: android
+        run: |
+          mkdir -p /tmp/logs
+          cp build.log /tmp/logs/ 2>/dev/null || echo "no build log" > /tmp/logs/build.log
+          cd /tmp/logs
+          git init -q -b ios-logs
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Kotlin build log for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ios-logs
 
   app:
     name: Build the iPhone app and run it in the simulator
