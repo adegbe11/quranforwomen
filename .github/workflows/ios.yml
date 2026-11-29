@@ -152,8 +152,11 @@ jobs:
           for link in "quranforwomen://today" "quranforwomen://verse/2:255" "quranforwomen://prayer" "quranforwomen://dhikr" "quranforwomen://plan" "quranforwomen://progress"; do
             xcrun simctl terminate "$DEVICE" $APP || true
             xcrun simctl launch "$DEVICE" $APP -demo -link "$link" >> console.log 2>&1
-            sleep 16
             name=$(echo "$link" | sed -E 's#quranforwomen://##; s#[/:]#-#g')
+            # a debug build on a machine with no graphics card is slow: one picture early, one late
+            sleep 20
+            xcrun simctl io "$DEVICE" screenshot "screenshots/$n-$name-a.png"
+            sleep 35
             xcrun simctl io "$DEVICE" screenshot "screenshots/$n-$name.png"
             n=$((n + 1))
           done
